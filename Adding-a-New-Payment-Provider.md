@@ -4,7 +4,8 @@ Pay, currently, only supports Stripe. There is work in progress on getting Brain
 An example is available by looking at the Stripe module at `lib/pay/billable/stripe.rb`
 
 ## The Process
-#### Add your processor's module to `lib/pay/billable/your_processor.rb`
+### Add your processor's module 
+This file should be added as `lib/pay/billable/your_processor.rb`
 
 The module should follow the following namespacing:
 ```ruby
@@ -17,14 +18,14 @@ module Pay
 end
 ```
 
-#### Implement the following API
+### Implement the following API
 When using Pay, the core functionality is inserted when the `Pay::Billable` module is included into an ActiveRecord model. An example of a commonly used model for this functionality is a `User` model. A `User` should have a `Subscription`.
 
 The model uses the object's `processor` attribute to delegate method calls to the appropriate module. 
 
 For the following API let's pretend you're implementing a payment provider named Bluth. If you wanted to use the Bluth provider, the `processor` attribute would be set to `bluth` on the `Pay::Billable` ActiveRecord Model.
 
-### `bluth_customer`
+#### `bluth_customer`
 * No arguments
 * Returns an object respresenting Bluth customer data
 
@@ -34,7 +35,7 @@ If no `processor_id` exists, it should create the customer with Bluth **and** ca
 
 `update(processor: 'bluth', processor_id: bluth.id)`
 
-### `create_bluth_subscription(name, plan)`
+#### `create_bluth_subscription(name, plan)`
 * Two arguments:
   1. Name
   2. Plan
@@ -54,4 +55,23 @@ An example would look like:
 create_subscription(bluth_subscription, 'bluth', name, plan, 1)
 ```
 
+#### `update_bluth_card(token)`
+* One argument:
+  1. A card token the provider can understand
+* Returns a boolean
 
+Once the card is updated with Bluth, it should call `update_card_on_file(card)` with a card object that responds to the following methods:
+  * `brand`
+  * `last4`
+  * `exp_month`
+  * `exp_year`
+
+#### `bluth_subscription(subscription_id)`
+* One argument:
+  1. The subscription id with Bluth
+* Returns object representing Bluth subscription data
+
+If you've made it this far, this is the easiest one! It should just return the subscription from the Bluth.
+
+### Wrapping Up
+Please make sure to test all the methods you've created. A pull request will not be accepted without tests. If you need an example of how Stripe is tested in Pay, check out `test/pay/billable/stripe_test.rb` 
