@@ -66,7 +66,7 @@ The following example will show you how to add a credit card field to Devise's n
 ```
 5. Create the Card Token to Send to Pay
 ```html
-  <script>
+<script>
   var form = document.getElementById('new_user');
   form.addEventListener('submit', function(event) {
     event.preventDefault();
