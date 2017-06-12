@@ -125,3 +125,6 @@ class User < ApplicationRecord
   after_create :subscribe
 end
 ```
+This would attempt to subscribe the customer with Stripe when creating the user record. `after_create` is part of the database transaction creating the record. If the Stripe subscription fails, the record won't be saved.
+
+Adding subscribe as a callback works if every user creating an account on your application must be subscribed to use it. If not, you can call subscribe on a user instance as long as `card_token` is set.
