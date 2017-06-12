@@ -12,7 +12,7 @@ The following example will show you how to add a credit card field to Devise's n
 **_Do Some Stretches_** 
 
 ### Install Pay
-1. Add `gem pay` to your Gemfile
+1. Add `gem 'pay'` to your Gemfile
 2. Run the generator: `rails pay:install:migrations`
 3. Add your private `stripe_api_key` to [`config/secrets.yml`](https://github.com/jasoncharnes/pay#stripe)
 4. Add `include Pay::Billable` to `app/models/user.rb`
