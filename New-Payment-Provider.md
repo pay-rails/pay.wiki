@@ -1,11 +1,17 @@
 # Adding a New Payment Provider
-Pay, currently, only supports Stripe. There is work in progress on getting Braintree added, as well. However, Pay's design allows for an unlimited number of providers to be supported. We welcome pull requests to help make Pay accessible to many developers.
+Pay's design allows for an unlimited number of providers to be supported. We welcome pull requests to help make Pay accessible to many developers.
 
-An example is available by looking at the Stripe module at `lib/pay/billable/stripe.rb`
+Each processor is broken down into 3 files:
+
+* Billable - `lib/pay/PROCESSOR/billable.rb` - for handling customer functionality
+* Subscription - `lib/pay/PROCESSOR/subscription.rb` - for subscription functionality
+* Charge - `lib/pay/PROCESSOR/charge.rb` - for charge/transaction functionality
+
+An example is available by looking at the Stripe module at `lib/pay/stripe/`
 
 ## The Process
 ### Add your processor's module 
-This file should be added as `lib/pay/billable/your_processor.rb`
+This file should be added as `lib/pay/PROCESSOR/billable.rb`
 
 The module should follow the following namespacing:
 ```ruby
