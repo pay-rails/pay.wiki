@@ -15,10 +15,10 @@ Create an initializer file `config/initalizers/pay.rb`
 ```ruby
 Pay.setup do |config|
   # Make the billable class the same name as your ActiveRecord model
-  billable_class = "User"
+  config.billable_class = "User"
   # Make the billable table the same name as your ActiveRecord table name for the model
   # This is optional. 
   # Once you update the billable class, the table name will use the ActiveRecord inflected table name
-  billable_table = "users"
+  config.billable_table = "users"
 end
 ```
