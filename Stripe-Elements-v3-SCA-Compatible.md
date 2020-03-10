@@ -13,10 +13,41 @@ A meta tag with `name="stripe-key"` should include the Stripe public key as the 
 When a form is submitted, the card will be tokenized into a Payment Method ID and submitted as a hidden field in the form.
 
 ```
+// This file is automatically compiled by Webpack, along with any other files
+// present in this directory. You're encouraged to place your actual application logic in
+// a relevant structure within app/javascript and only use these pack files to reference
+// that code so it'll be compiled.
+
+require("@rails/ujs").start()
+require("turbolinks").start()
+require("@rails/activestorage").start()
+require("channels")
+require("local-time").start()
+
+window.Rails = Rails
+
+import 'bootstrap'
+import 'data-confirm-modal'
+
+$(document).on("turbolinks:load", () => {
+  $('[data-toggle="tooltip"]').tooltip()
+  $('[data-toggle="popover"]').popover()
+})
+
 document.addEventListener("turbolinks:load", () => {
   let cardElement = document.querySelector("#card-element")
 
   if (cardElement !== null) { setupStripe() }
+
+  // Handle users with existing card who would like to use a new one
+  let newCard = document.querySelector("#use-new-card")
+  if (newCard !== null) {
+    newCard.addEventListener("click", (event) => {
+      event.preventDefault()
+      document.querySelector("#payment-form").classList.remove("d-none")
+      document.querySelector("#existing-card").classList.add("d-none")
+    })
+  }
 })
 
 function setupStripe() {
@@ -90,7 +121,7 @@ function setupStripe() {
         if (result.error) {
           displayError.textContent = result.error.message
         } else {
-          addHiddenField(form, "payment_method_id", result.setupIntent.payment_method)
+          addHiddenField(form, "card_token", result.setupIntent.payment_method)
           form.submit()
         }
       })
@@ -102,7 +133,7 @@ function setupStripe() {
         if (result.error) {
           displayError.textContent = result.error.message
         } else {
-          addHiddenField(form, "payment_method_id", result.paymentMethod.id)
+          addHiddenField(form, "card_token", result.paymentMethod.id)
           form.submit()
         }
       })
